@@ -63,3 +63,10 @@ Our project uses a clear layered architecture. You must place files in their app
 - Write small, reusable, and single-responsibility components.
 - Prefix boolean variables with `is`, `has`, or `should` (e.g., `isLoading`, `hasError`).
 - Follow SOLID principles, specially the Single Responsibility Principle when creating UI components and custom Hooks.
+
+### Language & Localization
+- **Strict English Enforcement:** Every aspect of the project must be in English. This applies to:
+  - All code identifiers (variables, functions, classes, components, custom hooks, and services).
+  - All file and directory names.
+  - All code comments, docstrings, and commit messages.
+  - All user-facing UI text, copy, titles, buttons, tags, input placeholders, and toast notifications.

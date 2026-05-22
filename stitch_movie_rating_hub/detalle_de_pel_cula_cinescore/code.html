@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-bright": "#393939",
+                  "surface-container-highest": "#353534",
+                  "on-background": "#e5e2e1",
+                  "on-tertiary-fixed-variant": "#004689",
+                  "surface-tint": "#ffb4aa",
+                  "inverse-on-surface": "#313030",
+                  "tertiary-fixed": "#d5e3ff",
+                  "surface-container-high": "#2a2a2a",
+                  "surface-container-low": "#1c1b1b",
+                  "tertiary": "#a7c8ff",
+                  "outline-variant": "#5e3f3b",
+                  "primary-fixed-dim": "#ffb4aa",
+                  "on-secondary": "#3a3000",
+                  "on-error-container": "#ffdad6",
+                  "on-surface": "#e5e2e1",
+                  "inverse-surface": "#e5e2e1",
+                  "surface": "#131313",
+                  "on-tertiary-fixed": "#001b3c",
+                  "surface-container-lowest": "#0e0e0e",
+                  "primary": "#ffb4aa",
+                  "on-primary": "#690003",
+                  "on-primary-fixed-variant": "#930007",
+                  "on-secondary-fixed-variant": "#544600",
+                  "on-secondary-container": "#725f00",
+                  "secondary-fixed-dim": "#e9c400",
+                  "surface-dim": "#131313",
+                  "on-primary-container": "#fff7f6",
+                  "on-secondary-fixed": "#221b00",
+                  "tertiary-container": "#0072d7",
+                  "secondary-fixed": "#ffe16d",
+                  "on-tertiary-container": "#f8f9ff",
+                  "secondary-container": "#ffdb3c",
+                  "error-container": "#93000a",
+                  "on-surface-variant": "#e9bcb6",
+                  "on-primary-fixed": "#410001",
+                  "outline": "#af8782",
+                  "on-tertiary": "#003061",
+                  "primary-container": "#e50914",
+                  "surface-container": "#201f1f",
+                  "tertiary-fixed-dim": "#a7c8ff",
+                  "background": "#131313",
+                  "secondary": "#fff9ef",
+                  "on-error": "#690005",
+                  "primary-fixed": "#ffdad5",
+                  "surface-variant": "#353534",
+                  "inverse-primary": "#c0000c",
+                  "error": "#ffb4ab"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin-desktop": "64px",
+                  "margin-mobile": "16px",
+                  "xl": "80px",
+                  "base": "8px",
+                  "xs": "4px",
+                  "lg": "48px",
+                  "md": "24px",
+                  "sm": "12px",
+                  "gutter": "24px"
+          },
+          "fontFamily": {
+                  "display-lg-mobile": ["Montserrat"],
+                  "display-lg": ["Montserrat"],
+                  "body-lg": ["Inter"],
+                  "headline-md": ["Montserrat"],
+                  "body-md": ["Inter"],
+                  "label-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass {
+      background: rgba(19, 19, 19, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .scrim-hero {
+      background: linear-gradient(0deg, #131313 0%, rgba(19,19,19,0) 100%);
+    }
+    .scrim-card {
+      background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #131313;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #393939;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-md text-primary-container docked full-width top-0 sticky z-50 shadow-lg shadow-black/50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="font-display-lg text-headline-md tracking-tighter text-primary-container uppercase cursor-pointer">CineScore</span>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface hover:text-primary-container transition-colors duration-200 font-body-md" href="#">Home</a>
+<a class="text-primary-container font-bold border-b-2 border-primary-container pb-1 font-body-md" href="#">Movies</a>
+<a class="text-on-surface hover:text-primary-container transition-colors duration-200 font-body-md" href="#">TV Shows</a>
+<a class="text-on-surface hover:text-primary-container transition-colors duration-200 font-body-md" href="#">People</a>
+<a class="text-on-surface hover:text-primary-container transition-colors duration-200 font-body-md" href="#">Watchlist</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden sm:block">
+<input class="bg-surface-container-low border border-outline-variant text-on-surface rounded-full px-6 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search movies..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<button class="hover:bg-white/5 rounded-full transition-all p-2 flex items-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img alt="User profile" data-alt="A professional headshot of a person with a warm smile, set against a clean, softly blurred modern interior background. The lighting is flattering and even, utilizing a high-key aesthetic that aligns with the premium CineScore brand. The colors are muted and sophisticated, reflecting a high-end cinematic user experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZGEv23UbSo2cKJw_4bwh3xCVvKdSmr411Xn93qYZnH4n2n-tpvw-ldez3CjKw1JhcCKAayV_8awc9WLnWQd5eLE47nZK7xwKQiDCkR0MIrTsjWX8EARMcc1YVPCAlTniDZ6SuEtQ_2SK_gLXxPqAp_-mb7bMBf4zfLZSDdrb7dJJrmlLQWV4Ckf6XL1IC1BxfgR_a5fuZyMm0zAs2L8nsoaTjrhuTcQKjGwFpej0HwnxULv0uiIZzPXoONh-pJOd1pZylNV6Zx7rb"/>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section with Backdrop -->
+<section class="relative w-full h-[716px] min-h-[600px] flex items-end">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic, wide-angle landscape shot of a dramatic atmospheric event in a desert environment, capturing a massive pillar of fire and smoke against a deep indigo twilight sky. The scene is illuminated by intense, fiery oranges and glowing ambers that contrast sharply with the dark charcoal tones of the surroundings. The style is grand, high-contrast, and epic, evoking the visual language of Nolan's cinematography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3d_vDDP75XsNxFlbKlXV-_Up9F4LU18Pcv_z_s7rbcFZzOnaqqGG_DbYOkibnQvgle_4c5fSbOIcAR09x9_QxmKLy-ORLVuz_f1Y9pdwGSUOXamRP6qtjj5RR_llYoG_UDgX90Lxe8Z7QCPqnM97qQiGPsUZzwzNontj9O1_MfmxmyVbMHJmlIWqr4hvgB_B7KlajGQqIDKBvrLP2xNaScectoxX1tAGyV7RNhBwZcCt-vYXLC0qINa7Xq1Dgsucsd3t4OjpEl2mn"/>
+<div class="absolute inset-0 scrim-hero"></div>
+<div class="absolute inset-0 bg-surface/30"></div>
+</div>
+<div class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-desktop pb-xl flex flex-col md:flex-row items-end gap-12">
+<!-- Movie Poster -->
+<div class="hidden md:block w-[300px] shrink-0 rounded-xl overflow-hidden shadow-2xl border border-white/10 -mb-20 translate-y-20 transform">
+<img class="w-full aspect-[2/3] object-cover" data-alt="A stylized movie poster for a dramatic historical film, featuring a close-up profile of a contemplative man in a 1940s fedora. The image uses a high-contrast film noir aesthetic with deep shadows and warm, amber lighting accents. The background is a blurred montage of chalkboard equations and industrial silhouettes. The overall feel is intense, scholarly, and cinematic, rendered in deep charcoals and glowing ambers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiRYxulrPNFJXJE0ui4dTyvZ_v59J6ZlwnIGrNHcj39L7N2kFFTlLT4-EqXtTuPcyT40HaPeZxMZtHf0NurWfnrJxFVpJuTPlxwQ70RIjtLmU-d_Ihsa4ka5DxuIyGt7wOfnWGQ2SYQOOlKChXRJoKBR5-CLIk47WHZBudgOeBNOmDmxygf8cQy022Oee-GajV_g9YkGDsiNaDTyIeORzwVPzKs5w06UnhSsHf1FacOZYFdSS87d4119uv0YQz1j5X8BllfVKx_N8s"/>
+</div>
+<!-- Movie Info -->
+<div class="flex-grow pb-8">
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-4 py-1 rounded-full bg-primary-container text-white text-label-sm font-label-sm tracking-wider uppercase">Coming Soon</span>
+<span class="px-4 py-1 rounded-full bg-white/10 backdrop-blur-md text-on-surface text-label-sm font-label-sm">4K Ultra HD</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-2 text-on-surface leading-tight">Oppenheimer</h1>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-md mb-8">
+<span>2023</span>
+<span>•</span>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm font-label-sm">History</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm font-label-sm">Drama</span>
+</div>
+<span>•</span>
+<span>3h 0min</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<div class="flex items-center gap-4 bg-surface-container-high/40 backdrop-blur-xl p-4 rounded-xl border border-white/5">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" style="font-variation-settings: 'FILL' 0.5;">star_half</span>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-bold text-on-surface">4.5<span class="text-sm font-normal text-on-surface-variant">/5</span></span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Community Score</span>
+</div>
+</div>
+<button class="bg-primary-container hover:bg-primary-container/90 text-white px-8 py-4 rounded-full font-bold flex items-center gap-3 transition-transform active:scale-95 shadow-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Watch Trailer
+            </button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-on-surface px-8 py-4 rounded-full font-bold flex items-center gap-3 transition-transform active:scale-95 border border-white/10">
+<span class="material-symbols-outlined">add</span>
+              Add to Watchlist
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Sections -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop py-xl grid grid-cols-1 lg:grid-cols-3 gap-16">
+<!-- Left Column: Synopsis and Cast -->
+<div class="lg:col-span-2 space-y-16">
+<div>
+<h2 class="font-headline-md text-headline-md mb-6 text-primary-container">Synopsis</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            Written and directed by Christopher Nolan, Oppenheimer is an IMAX®-shot epic thriller that thrusts audiences into the pulse-pounding paradox of the enigmatic man who must risk destroying the world in order to save it. The story explores the life of theoretical physicist J. Robert Oppenheimer, the "father of the atomic bomb," focusing on his pivotal role in the Manhattan Project during World War II and the subsequent fallout of his scientific achievement.
+          </p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md text-primary-container">Cast &amp; Crew</h2>
+<button class="text-primary hover:underline font-label-sm uppercase tracking-widest">Full Cast &amp; Crew</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sharp, dramatic portrait of a leading male actor with piercing eyes and a serious expression, shot in black and white with cinematic lighting. The image emphasizes texture and character, reflecting the intense performance style of the film's lead. The background is a simple, dark studio setting that focuses all attention on the actor's facial features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArxux7R6CwD0xgG8XhFoTWwU6iSRstqlVqQzBKZBF-wWTAF6uFuBiYCrKIkACpjWvkwMGOsaujcc9ds0-CVnzp2GPtEAM_aj4S4zxWklKRaL-RIsF8bz1LR_nrjrnBRurkOhAAYw-g9VdP-tUfwJFrO9Z4WmRW-idWII81Z89AK3_VMBf5ty8tLRtfUMx2kaEDC30pRX_xUpmV6FGft7tK-a-i2O08-7fjC3hQ9nybaY7h_i8R4zUfSAWr3zyizhslPin3SVc2f-cq"/>
+</div>
+<p class="font-bold text-center text-on-surface group-hover:text-primary transition-colors">Cillian Murphy</p>
+<p class="text-label-sm text-center text-on-surface-variant uppercase tracking-tighter">J. Robert Oppenheimer</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-end cinematic portrait of a renowned female actress with a thoughtful and nuanced expression. The lighting is soft yet directional, highlighting the contours of her face and creating a sense of depth. The color palette is warm and natural, fitting the historical drama aesthetic of the CineScore platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7Xeunv_yYW4kZMqocR9GEdmp7NLEsSh3wjnnScOMtwKMX3Qo3WJ0Tan1lg1c8qmrBIaRdr5Unbks74u1fl_amglr6CII19vfNrLAS6fjE_2nwzq27ArX_g0Z7nK4SrFGln_brXGfc2IqsfVGNBsDwGJVw6ZTs8tmBa9162vKdX2r2pRmqCH9KaR8eo9Q6ymH9B_HK-Vn8xPas00A0djzQwQtfdoK4YuLy8KzgzLJStXWIpnyr0ZyMGlVSbSd62A9vcbJfj8MRmIbX"/>
+</div>
+<p class="font-bold text-center text-on-surface group-hover:text-primary transition-colors">Emily Blunt</p>
+<p class="text-label-sm text-center text-on-surface-variant uppercase tracking-tighter">Kitty Oppenheimer</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A portrait of a male actor with a sophisticated and commanding presence, captured in a modern, clean cinematic style. He is looking slightly off-camera with a determined gaze. The lighting is dramatic, with strong highlights and deep shadows, emphasizing his features and the serious tone of the movie's subject matter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcKznRYil3kpSiVgAHc78rpvqOnO-9tVdYClGFFU3p4OT_4b5CgIPkT5anOrcHUzzsB_CYtt8j3S0yz9pATTB6gPQ3PpQ4uaKv3C2X1uVm1SlQomFrYhCrFSAkEiGkh_cklJI__1wtWz94HDBNEv0x1MjD393ThKr6CpqubHWj8wS91AslKEEzay3cvOzcxgAK_9vCAFEBSEXhP2r1ByEKsASTPvodymIO8wAhmwjQB_xP-5r6RL6qIT0koFh-roLh0DSWvr6lYXhf"/>
+</div>
+<p class="font-bold text-center text-on-surface group-hover:text-primary transition-colors">Robert Downey Jr.</p>
+<p class="text-label-sm text-center text-on-surface-variant uppercase tracking-tighter">Lewis Strauss</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional actor's headshot featuring a friendly and approachable expression. The lighting is soft and even, highlighting his clear skin and bright eyes. The background is a neutral grey, ensuring the focus remains entirely on his face, mirroring the high-quality character profiles found in a premium movie database." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGp2adg9IPU7Ogo5Tn5p_FXbHJpKDPkYQMuyWtfTeDxPjM-sSc99L4bWUdu8iIxhKh72cMM0B15EEE0-4fuK2YU8oAaMt2PiAP3xZwf7UOLSjYQn4M0wbJ-L0avmImrrasFV94BEJ6DZiQUPhu38BRN2AcHxsSmM5OwoODW0UjSZiygIfASHWj1aRUu4cEn4csyt83ww5vNo51SERp0TvVb6RDoWyyZ3dLwlFnk5Z4OvFEp3S7Mvk2_p-AvPebsZcPshuTYb89C3ka"/>
+</div>
+<p class="font-bold text-center text-on-surface group-hover:text-primary transition-colors">Matt Damon</p>
+<p class="text-label-sm text-center text-on-surface-variant uppercase tracking-tighter">Leslie Groves</p>
+</div>
+</div>
+</div>
+<!-- Write a Review -->
+<div class="bg-surface-container-low rounded-2xl p-8 border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<h2 class="font-headline-md text-headline-md mb-2 text-on-surface">Write a Review</h2>
+<p class="text-on-surface-variant mb-8">Share your thoughts on 'Oppenheimer' with the CineScore community.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="text-on-surface font-bold">Your Rating:</span>
+<div class="flex gap-1" id="rating-input">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-secondary-fixed transition-colors" onclick="setRating(1)">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-secondary-fixed transition-colors" onclick="setRating(2)">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-secondary-fixed transition-colors" onclick="setRating(3)">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-secondary-fixed transition-colors" onclick="setRating(4)">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-secondary-fixed transition-colors" onclick="setRating(5)">star</span>
+</div>
+</div>
+<textarea class="w-full bg-surface border border-outline-variant rounded-xl p-4 min-h-[150px] focus:ring-2 focus:ring-primary-container focus:outline-none text-on-surface transition-all" placeholder="Tell us what you liked or disliked about the film..."></textarea>
+<div class="flex justify-end">
+<button class="bg-primary-container hover:bg-primary-container/90 text-white px-10 py-3 rounded-full font-bold transition-all shadow-lg active:scale-95">Post Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: User Reviews and Sidebar Info -->
+<div class="space-y-12">
+<div>
+<h2 class="font-headline-md text-headline-md mb-8 text-primary-container">Recent Reviews</h2>
+<div class="space-y-6">
+<!-- Review 1 -->
+<div class="bg-surface-container rounded-xl p-6 border border-white/5 shadow-md">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Reviewer" data-alt="A close-up headshot of a person with a creative and trendy look, wearing artistic glasses. The lighting is soft and colorful, with hints of neon purple and blue, suggesting a modern, tech-savvy user profile. The image quality is high and crisp, suitable for a social media or community review platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjagoST-BO1P_TCcsuxmmWlb6blnYNs3odI8G2tdenYeleHqb2I_WfJIUopesa1HtRzIRgSdRBu9L3S1Z5fxNj3pb5TqYFq6OpaacJL4IJXwsI4a_7RlEmj2SdP39Iv_LCRWsmRMUqu-Dt1c-3Xp5tzLv3iEQGEHIKWlTxBYRvgixfONngvesEf0iywGfet4NUBlwOnD4Rz3sFnAAE8k3Z2YYdHUgwkt4KuFKzgBhhQ61LZUU9VNBHo64I2-ZgyQU5b_cGX_2uKeJb"/>
+</div>
+<div>
+<p class="font-bold text-sm">Marcus Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">2 Days Ago</p>
+</div>
+<div class="ml-auto flex items-center gap-1 bg-secondary/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-secondary-fixed">5.0</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-3">A masterpiece of tension and visual storytelling. Nolan has reached a new peak here. Cillian Murphy's performance is career-defining.</p>
+<button class="text-primary text-xs mt-4 hover:underline">Read More</button>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container rounded-xl p-6 border border-white/5 shadow-md">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Reviewer" data-alt="A portrait of a young woman with a thoughtful expression, looking directly into the lens. The background is a soft-focus urban park at sunset, casting a warm, golden glow on her features. The aesthetic is natural and authentic, representing a genuine community contributor to the CineScore movie review section." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD09zbP8A-swgGgW6s3g9zfWXZXD4ubrZvHl3gw20dvr1S7mfy6Icp3XNhTxHHj7A62wBvZbTFvqW2mYACea7ww6nl20QqeDBHV3vZLdFLVA9tu-5v9VKZaoXBOeK8oFuSUf2J7APfHQqeY6E5wL-OKJ97HdPniBIMwW_K1wa0_ONpNFPEhqjqeZ0_FprGzdzhKJCPg3s9aQBkMRYSQrc1UpvgZoKfEVm-KnGsiXDyi0ZDNuMKON3iWGcPOMRrN197GCw13AmO846FX"/>
+</div>
+<div>
+<p class="font-bold text-sm">Sarah Jenkins</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">5 Days Ago</p>
+</div>
+<div class="ml-auto flex items-center gap-1 bg-secondary/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-secondary-fixed">4.0</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-3">The sound design is incredible, it actually shook the theater. A bit long, but every minute felt necessary for the historical weight.</p>
+<button class="text-primary text-xs mt-4 hover:underline">Read More</button>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container rounded-xl p-6 border border-white/5 shadow-md">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Reviewer" data-alt="A professional-looking male user profile photo, showing a man in his early 30s with a clean-shaven face and a sharp suit. The image is bright and crisp with a light grey backdrop, emphasizing a trustworthy and articulate reviewer persona for the CineScore application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ8nOqhnBPzrOJoJqzDJeVbPrjCkG6LzOp00qts071UtGnEwMwSm9zL5OmTrL17ZqytU_fYE8i9nfxCXVJPUxNwkGt8EobayyPzXywYYriimE76Edv_w3SlpIdR-6VziieeEd3JTBPKGVO-krGwaL4LCceJIhDZ3fkmqyQCwqCgBBZNtFsApNNbJL8DXwuB6emzMFER7aYdyuRTyYxa61UsSkTdggOoj-jbHDDnb3IEZKwDvMF20KC6JvEVSSavCkguDFG0LNOe3bR"/>
+</div>
+<div>
+<p class="font-bold text-sm">David Miller</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">1 Week Ago</p>
+</div>
+<div class="ml-auto flex items-center gap-1 bg-secondary/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-secondary-fixed">4.5</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-3">Extraordinary. The Trinity test scene is one of the most suspenseful sequences I've ever watched in a cinema.</p>
+<button class="text-primary text-xs mt-4 hover:underline">Read More</button>
+</div>
+</div>
+<button class="w-full mt-8 py-3 rounded-lg border border-outline hover:bg-white/5 transition-colors text-label-sm uppercase tracking-widest">See All Reviews</button>
+</div>
+<div class="bg-surface-container-high rounded-2xl p-6 border border-white/5">
+<h3 class="font-bold text-lg mb-6">Information</h3>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Director</span>
+<span class="text-on-surface font-semibold">Christopher Nolan</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Studio</span>
+<span class="text-on-surface font-semibold">Universal Pictures</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Release Date</span>
+<span class="text-on-surface font-semibold">July 21, 2023</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Box Office</span>
+<span class="text-on-surface font-semibold">$960M+</span>
+</div>
+<div class="pt-4 mt-4 border-t border-white/10 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded text-xs">70mm</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded text-xs">IMAX</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded text-xs">Biography</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded text-xs">War</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/10 mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-lg max-w-[1440px] mx-auto">
+<div class="mb-8 md:mb-0">
+<span class="font-display-lg text-headline-md text-on-surface">CineScore</span>
+<p class="font-body-md text-label-sm text-on-surface-variant mt-2">© 2024 CineScore. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm uppercase tracking-widest" href="#">About</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm uppercase tracking-widest" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm uppercase tracking-widest" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+    function setRating(count) {
+      const stars = document.querySelectorAll('#rating-input .material-symbols-outlined');
+      stars.forEach((star, index) => {
+        if (index < count) {
+          star.style.fontVariationSettings = "'FILL' 1";
+          star.classList.replace('text-outline', 'text-secondary-fixed');
+        } else {
+          star.style.fontVariationSettings = "'FILL' 0";
+          star.classList.replace('text-secondary-fixed', 'text-outline');
+        }
+      });
+    }
+
+    // Interactive sticky header shadow adjustment
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-2xl');
+      } else {
+        header.classList.remove('shadow-2xl');
+      }
+    });
+  </script>
+</body></html>
